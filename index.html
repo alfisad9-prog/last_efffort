@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Untukmu 🤍</title>
+
+<style>
+:root{
+--cream:#F8F4E9;
+--white:#FFFFFF;
+--green:#7B9E87;
+--dark:#1E2A22;
+}
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Segoe UI',sans-serif;
+scroll-behavior:smooth;
+}
+
+body{
+background:var(--cream);
+color:var(--dark);
+overflow-x:hidden;
+transition:.4s;
+}
+
+body.dark{
+background:#182019;
+color:white;
+}
+
+/* NAVBAR */
+
+nav{
+position:fixed;
+top:15px;
+left:50%;
+transform:translateX(-50%);
+width:92%;
+max-width:800px;
+padding:12px 20px;
+border-radius:50px;
+background:rgba(255,255,255,.75);
+backdrop-filter:blur(12px);
+display:flex;
+justify-content:space-between;
+align-items:center;
+z-index:999;
+box-shadow:0 5px 20px rgba(0,0,0,.08);
+}
+
+.logo{
+font-weight:bold;
+font-size:1.1rem;
+color:var(--green);
+}
+
+.links{
+display:flex;
+gap:15px;
+}
+
+.links a{
+text-decoration:none;
+color:#2f4735;
+padding:8px 14px;
+border-radius:20px;
+transition:.3s;
+font-weight:600;
+}
+
+.links a:hover{
+background:#dce9dc;
+}
+
+.menu{
+display:none;
+font-size:1.5rem;
+cursor:pointer;
+}
+
+@media(max-width:768px){
+
+.menu{
+display:block;
+}
+
+.links{
+display:none;
+position:absolute;
+top:70px;
+left:0;
+width:100%;
+background:white;
+border-radius:20px;
+padding:15px;
+flex-direction:column;
+align-items:center;
+}
+
+.links.active{
+display:flex;
+}
+}
+
+/* SECTION */
+
+section{
+min-height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+flex-direction:column;
+padding:100px 20px;
+text-align:center;
+}
+
+.hero h1{
+font-size:3rem;
+margin-bottom:15px;
+}
+
+.hero p{
+max-width:600px;
+line-height:1.8;
+}
+
+.card{
+max-width:700px;
+background:rgba(255,255,255,.7);
+padding:35px;
+border-radius:25px;
+box-shadow:0 10px 30px rgba(0,0,0,.08);
+backdrop-filter:blur(10px);
+}
+
+.dark .card{
+background:rgba(255,255,255,.08);
+}
+
+/* BUTTON */
+
+.controls{
+position:fixed;
+right:15px;
+bottom:15px;
+display:flex;
+flex-direction:column;
+gap:10px;
+z-index:999;
+}
+
+button{
+border:none;
+padding:12px;
+border-radius:50%;
+cursor:pointer;
+font-size:18px;
+background:var(--green);
+color:white;
+}
+
+/* FALLING FLOWERS */
+
+.fall{
+position:fixed;
+top:-50px;
+pointer-events:none;
+animation:fall linear infinite;
+}
+
+@keyframes fall{
+0%{
+transform:translateY(-50px) rotate(0deg);
+}
+100%{
+transform:translateY(120vh) rotate(360deg);
+}
+}
+
+/* ANIMATION */
+
+.fade{
+opacity:0;
+transform:translateY(40px);
+transition:1s;
+}
+
+.fade.show{
+opacity:1;
+transform:translateY(0);
+}
+</style>
+</head>
+
+<body>
+
+<nav>
+<div class="logo">🤍 Untukmu</div>
+
+<div class="menu" onclick="toggleMenu()">
+☰
+</div>
+
+<div class="links" id="menu">
+<a href="#kata">Kata</a>
+<a href="#surat">Surat</a>
+</div>
+</nav>
+
+<section class="hero fade" id="kata">
+
+<h1>🤍 Untukmu</h1>
+
+<p>
+effort terakhir aku buat kamu,nauraa 
+kalau kamu buka harap di baca yaa,semua kata kata ini dri hati aku
+aku harap kamu beneran bacaaa
+</p>
+
+</section>
+
+<section class="fade" id="surat">
+
+<div class="card">
+
+<h2>📜 Surat</h2>
+
+<br>
+
+<p>
+haii nauraa
+
+Terima kasih krena udh pernah hadir dan menjadi
+bagian dari cerita yang tidak akan mudah kulupakan.
+
+aku mungkin ga bakalan bisa selamanya buat kamu jadi aku nyatakan ini last effort aku ke kamuu
+tapi aku selalu berharap kamu menemukan cowo yg bener bener bisa nge jaga kamu sama bisa nge treet kamu dengan baikk
+aku harap kamu nemu orang yang sesuai sama tipe kamuu,
+
+aku bakalan fokus sama diri aku sendiri dari skrng sampe aku bisa jadi better man
+fokus buat ITB jugaaa 
+
+makasih yaa udh mau baca surat dari web iniii soalnya klau dri kertas tkut hilangg hehe
+aku pamitt undur dirii dri hidup kamuu,babaiiii
+
+🤍
+</p>
+
+</div>
+
+</section>
+
+<div class="controls">
+<button onclick="toggleMusic()">🎵</button>
+<button onclick="toggleTheme()">🌙</button>
+</div>
+
+<audio id="music" loop>
+<source src="ssstik.io_1781876287195.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+
+/* FLOWERS */
+
+for(let i=0;i<35;i++){
+
+const item=document.createElement("div");
+
+item.className="fall";
+
+item.innerHTML=Math.random()>0.5?"🤍":"🍃";
+
+item.style.left=Math.random()*100+"vw";
+
+item.style.fontSize=
+(Math.random()*20+15)+"px";
+
+item.style.animationDuration=
+(Math.random()*8+8)+"s";
+
+item.style.opacity=Math.random();
+
+document.body.appendChild(item);
+
+}
+
+/* MENU */
+
+function toggleMenu(){
+document.getElementById("menu")
+.classList.toggle("active");
+}
+
+/* MUSIC */
+
+const music=document.getElementById("music");
+
+function toggleMusic(){
+
+if(music.paused){
+music.play();
+}else{
+music.pause();
+}
+
+}
+
+/* THEME */
+
+function toggleTheme(){
+document.body.classList.toggle("dark");
+}
+
+/* FADE */
+
+const observer=new IntersectionObserver(entries=>{
+
+entries.forEach(entry=>{
+
+if(entry.isIntersecting){
+entry.target.classList.add("show");
+}
+
+});
+
+});
+
+document.querySelectorAll(".fade")
+.forEach(el=>observer.observe(el));
+
+</script>
+
+</body>
+</html>
